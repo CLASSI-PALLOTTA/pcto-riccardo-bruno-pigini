@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <!-- @include head -->
+    <title>Progetti — Riccardo Bruno Pigini</title>
+    <meta name="description" content="Progetti scolastici di Riccardo Bruno Pigini: questo portfolio realizzato con HTML, CSS e JavaScript e JumpMania, gioco a livelli in C# sviluppato in gruppo." />
+  </head>
+  <body data-page="progetti">
+    <!-- @include header -->
+
+    <main id="contenuto">
+      <section class="page-hero">
+        <div class="backdrop" aria-hidden="true"></div>
+        <div class="container">
+          <p class="eyebrow" data-reveal>04 — Progetti</p>
+          <h1 class="page-hero__title" data-reveal data-reveal-delay="80">Progetti</h1>
+          <p class="lead" data-reveal data-reveal-delay="160">
+            I lavori realizzati durante il mio percorso di formazione.
+          </p>
+        </div>
+      </section>
+
+      <!-- PROGETTO: PORTFOLIO PERSONALE -->
+      <section class="section section--flush-top">
+        <div class="container">
+          <article class="project" data-reveal>
+            <!-- IMMAGINE: screenshot della Home del portfolio (public/images/portfolio/home.jpg) -->
+            <figure class="media media--browser">
+              <span class="media__bar" aria-hidden="true"><span></span><span></span><span></span></span>
+              <img src="/images/portfolio/home.jpg" alt="Anteprima della Home del portfolio: titolo «Ciao, sono Riccardo Bruno Pigini», presentazione, pulsanti Vedi i progetti e Chi sono e il cubo 3D decorativo" width="1440" height="900" loading="lazy" />
+            </figure>
+
+            <div class="project__body">
+              <div class="tags">
+                <span class="tag tag--accent">Sviluppo web</span>
+              </div>
+              <h2 class="project__title">Portfolio personale</h2>
+              <p class="project__text">
+                Sito web realizzato per presentare il mio percorso scolastico e le mie competenze.
+              </p>
+              <ul class="tags project__tech list-reset" aria-label="Tecnologie utilizzate">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">Vite</li>
+              </ul>
+              <div class="project__actions">
+                <a class="btn btn--ghost" href="#codice">Esplora il codice</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ESPLORA IL CODICE -->
+      <section class="section section--flush-top" id="codice">
+        <div class="container">
+          <article class="code-card" data-reveal>
+            <div>
+              <p class="eyebrow">Codice sorgente</p>
+              <h2 class="code-card__title">Esplora il codice</h2>
+              <p class="code-card__text">
+                Questo sito è stato realizzato partendo da zero con HTML, CSS e JavaScript, utilizzando
+                Vite come strumento di sviluppo. Il codice è organizzato in file separati per pagine,
+                stili e script, così da essere ordinato e facile da aggiornare.
+              </p>
+
+              <div class="code-card__actions">
+                <!-- REPOSITORY GITHUB: repository ufficiale assegnato dal professore (organizzazione CLASSI-PALLOTTA) -->
+                <a class="btn btn--primary" href="https://github.com/CLASSI-PALLOTTA/pcto-riccardo-bruno-pigini" target="_blank" rel="noopener">
+                  <svg class="btn__brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                  Vai al repository GitHub
+                  <span class="sr-only">(si apre in una nuova scheda)</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Struttura reale del progetto -->
+            <div class="code-window" aria-label="Struttura dei file del progetto" role="img">
+              <div class="code-window__bar">
+                <span></span><span></span><span></span>
+                <p>portfolio-scolastico</p>
+              </div>
+<pre aria-hidden="true"><span class="dir">├─ index.html</span>
+<span class="dir">├─ chi-sono/</span>
+<span class="dir">├─ percorso/</span>
+<span class="dir">├─ competenze/</span>
+<span class="dir">├─ progetti/</span>
+<span class="dir">├─ curriculum/</span>
+<span class="dir">├─ 404.html</span>
+<span class="dir">├─ public/</span>
+│  ├─ documenti/
+│  └─ images/
+<span class="dir">├─ src/</span>
+│  ├─ partials/
+│  ├─ scripts/
+│  ├─ styles/
+│  └─ main.js
+<span class="dir">├─ strumenti/</span>
+<span class="dir">└─ vite.config.js</span></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROGETTI FUTURI
+           Per aggiungere un progetto a un gruppo, inserire dentro <ul class="project-group__list">
+           un elemento come questo (lo stato "In aggiornamento" sparisce da solo):
+
+           <li>
+             <article class="project">
+               <figure class="media"><img src="/images/nome.jpg" alt="Descrizione" /></figure>
+               <div class="project__body">
+                 <div class="tags"><span class="tag tag--accent">Categoria</span></div>
+                 <h4 class="project__title">Titolo del progetto</h4>
+                 <p class="project__text">Descrizione breve.</p>
+                 <ul class="tags project__tech list-reset"><li class="tag">Tecnologia</li></ul>
+               </div>
+             </article>
+           </li>
+      -->
+      <section class="section section--flush-top">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow" data-reveal>Per area</p>
+              <h2 class="section-head__title" data-reveal data-reveal-delay="80">Lavori scolastici</h2>
+            </div>
+            <p class="section-head__text" data-reveal data-reveal-delay="160">
+              I progetti realizzati a scuola, divisi per area. Gli spazi ancora vuoti verranno completati nel tempo.
+            </p>
+          </header>
+
+          <div class="project-groups" data-reveal-group>
+            <section class="project-group" data-reveal aria-labelledby="gruppo-programmazione">
+              <div class="project-group__head">
+                <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
+                <h3 class="project-group__title" id="gruppo-programmazione">Progetti di programmazione</h3>
+              </div>
+              <ul class="project-group__list list-reset">
+                <!-- PROGETTO: JUMPMANIA (progetto originale, classe terza)
+                     Le immagini (public/images/jumpmania/) sono catture delle finestre create dal codice originale,
+                     con sfondi, cubo e cuori sostituiti da grafiche nuove (gli originali hanno fonte non verificata).
+                     Il file .exe e i sorgenti NON vengono pubblicati. -->
+                <li id="jumpmania">
+                  <article class="project project--detailed" data-gallery>
+                    <a class="media project__cover" href="/images/jumpmania/menu.jpg" style="--ratio: 848 / 561" data-caption="Menu principale: accesso ai tre livelli e alle istruzioni">
+                      <img src="/images/jumpmania/menu.jpg" alt="Menu principale di JumpMania con il titolo al neon e i pulsanti Livello 1, Livello 2, Livello 3 e Opzioni" width="848" height="561" loading="lazy" />
+                      <span class="project__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+                    </a>
+
+                    <div class="project__body">
+                      <div class="tags">
+                        <span class="tag tag--accent">Programmazione</span>
+                        <span class="tag">Progetto scolastico di gruppo</span>
+                      </div>
+                      <h4 class="project__title">JumpMania</h4>
+                      <p class="project__meta">Classe terza · a.s. 2023/24 · Collaborazione generale · Lavoro di gruppo</p>
+                      <p class="project__text">
+                        Un gioco a livelli in cui si guida un cubo che deve evitare gli ostacoli. È un'applicazione
+                        desktop per Windows realizzata in gruppo durante la classe terza: comprende un menu
+                        principale, una schermata di istruzioni e tre livelli con meccaniche diverse.
+                      </p>
+                      <ul class="tags project__tech list-reset" aria-label="Tecnologie utilizzate">
+                        <li class="tag">C#</li>
+                        <li class="tag">Windows Forms</li>
+                        <li class="tag">.NET Framework</li>
+                        <li class="tag">Visual Studio</li>
+                      </ul>
+                    </div>
+
+                    <div class="project__details">
+                      <div class="project__col">
+                        <h5 class="project__subtitle">Caratteristiche principali</h5>
+                        <ul class="feature-list list-reset">
+                          <li><strong>Menu principale</strong> con accesso ai tre livelli e una schermata di istruzioni.</li>
+                          <li><strong>Livello 1</strong>: il cubo corre sul pavimento e salta gli ostacoli con la barra spaziatrice.</li>
+                          <li><strong>Livello 2</strong>: gravità invertita, il cubo corre sul soffitto.</li>
+                          <li><strong>Livello 3</strong>: tenendo premuta la barra il cubo vola, rilasciandola scende; gli ostacoli compaiono ad altezze casuali.</li>
+                          <li><strong>3 vite</strong> per livello e una barra di avanzamento, con i messaggi di vittoria ("Livello superato!!") e di Game Over.</li>
+                        </ul>
+                      </div>
+
+                      <div class="project__col">
+                        <h5 class="project__subtitle">Come è realizzato</h5>
+                        <ul class="feature-list list-reset">
+                          <li>Ogni schermata è una finestra (<em>Form</em>) di Windows Forms.</li>
+                          <li>Movimento, salto e avanzamento sono gestiti con dei <em>Timer</em>.</li>
+                          <li>Gli ostacoli sono creati da codice e gestiti in array di <em>PictureBox</em>.</li>
+                          <li>Le collisioni si rilevano confrontando i rettangoli degli oggetti (<code>Bounds.IntersectsWith</code>).</li>
+                          <li>Il <em>double buffering</em> riduce lo sfarfallio durante il movimento.</li>
+                        </ul>
+                      </div>
+
+                      <div class="project__col project__col--wide">
+                        <h5 class="project__subtitle">Schermate del gioco</h5>
+                        <div class="gallery">
+                          <figure>
+                            <a href="/images/jumpmania/istruzioni.jpg" data-caption="Istruzioni: la barra spaziatrice per saltare (e volare nel terzo livello) e le 3 vite">
+                              <img src="/images/jumpmania/istruzioni.jpg" alt="Schermata delle istruzioni di JumpMania" width="680" height="406" loading="lazy" />
+                            </a>
+                            <figcaption>Istruzioni</figcaption>
+                          </figure>
+                          <figure>
+                            <a href="/images/jumpmania/livello-1.jpg" data-caption="Livello 1: il cubo salta gli ostacoli sul pavimento">
+                              <img src="/images/jumpmania/livello-1.jpg" alt="Livello 1 di JumpMania: il cubo e gli ostacoli sul pavimento" width="800" height="450" loading="lazy" />
+                            </a>
+                            <figcaption>Livello 1</figcaption>
+                          </figure>
+                          <figure>
+                            <a href="/images/jumpmania/livello-2.jpg" data-caption="Livello 2: gravità invertita, si corre sul soffitto">
+                              <img src="/images/jumpmania/livello-2.jpg" alt="Livello 2 di JumpMania: il cubo corre sul soffitto" width="800" height="450" loading="lazy" />
+                            </a>
+                            <figcaption>Livello 2</figcaption>
+                          </figure>
+                          <figure>
+                            <a href="/images/jumpmania/livello-3.jpg" data-caption="Livello 3: il cubo vola ed evita gli ostacoli ad altezza casuale">
+                              <img src="/images/jumpmania/livello-3.jpg" alt="Livello 3 di JumpMania: il cubo in volo e un ostacolo rosso" width="800" height="450" loading="lazy" />
+                            </a>
+                            <figcaption>Livello 3</figcaption>
+                          </figure>
+                        </div>
+                        <p class="project__note">
+                          Catture delle finestre generate dal codice originale del gioco. Gli sfondi, il personaggio e le
+                          icone delle vite originali, di cui non è nota la fonte, sono stati sostituiti con grafiche
+                          equivalenti create per questo portfolio. Il gioco è un'applicazione per Windows e non si può giocare
+                          dal browser.
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              </ul>
+              <p class="project-group__empty"><span class="status">In aggiornamento</span></p>
+            </section>
+
+            <section class="project-group" data-reveal aria-labelledby="gruppo-database">
+              <div class="project-group__head">
+                <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+                <h3 class="project-group__title" id="gruppo-database">Esercitazioni sui database</h3>
+              </div>
+              <ul class="project-group__list list-reset"></ul>
+              <p class="project-group__empty"><span class="status">In aggiornamento</span></p>
+            </section>
+
+            <section class="project-group" data-reveal aria-labelledby="gruppo-reti">
+              <div class="project-group__head">
+                <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-2.5c0-.8.7-1.5 1.5-1.5h9c.8 0 1.5.7 1.5 1.5V16"/></svg></span>
+                <h3 class="project-group__title" id="gruppo-reti">Esercitazioni sulle reti informatiche</h3>
+              </div>
+              <ul class="project-group__list list-reset"></ul>
+              <p class="project-group__empty"><span class="status">In aggiornamento</span></p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>

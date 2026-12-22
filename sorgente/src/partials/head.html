@@ -1,0 +1,31 @@
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Icone per la schermata Home di smartphone e tablet (npm run img:icone) -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Tema salvato (chiaro di default) applicato prima di disegnare la pagina: nessun lampo di colore.
+         Il pulsante e il salvataggio della scelta sono in src/scripts/theme.js -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          if (localStorage.getItem('tema') === 'scuro') {
+            root.dataset.theme = 'dark';
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0c0e13');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <!-- Colori di base già nel primo disegno della pagina (prima di qualsiasi file esterno) -->
+    <style>html{background:#f8f9fb;color:#0f1115}html[data-theme=dark]{background:#0c0e13;color:#e9ecf2;color-scheme:dark}</style>
+    <!-- Font principali precaricati: il testo non parte con il carattere di sistema -->
+    <link rel="preload" href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Il CSS è collegato direttamente nell'HTML (non importato da JavaScript):
+         il browser lo carica prima di mostrare la pagina, sia in sviluppo sia in produzione -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.js"></script>

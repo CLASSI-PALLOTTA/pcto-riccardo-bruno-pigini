@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <!-- @include head -->
+    <title>Pagina non trovata — Riccardo Bruno Pigini</title>
+    <meta name="description" content="La pagina cercata non esiste o è stata spostata." />
+    <meta name="robots" content="noindex" />
+  </head>
+  <!-- Pagina 404: l'hosting la mostra per ogni indirizzo inesistente.
+       Tutti i link sono assoluti (iniziano con "/") perché la pagina può comparire a qualsiasi indirizzo. -->
+  <body data-page="404">
+    <!-- @include header -->
+
+    <main id="contenuto">
+      <section class="page-hero not-found">
+        <div class="backdrop" aria-hidden="true"></div>
+        <div class="container">
+          <p class="eyebrow" data-reveal>Errore 404</p>
+          <h1 class="page-hero__title" data-reveal data-reveal-delay="80">Pagina non trovata</h1>
+          <p class="lead" data-reveal data-reveal-delay="160">
+            La pagina che stai cercando non esiste o è stata spostata. Controlla l'indirizzo oppure
+            riparti dalla Home.
+          </p>
+          <div class="hero__actions" data-reveal data-reveal-delay="240">
+            <a class="btn btn--primary" href="/">
+              Torna alla Home
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="/progetti/">Vedi i progetti</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+  </body>
+</html>

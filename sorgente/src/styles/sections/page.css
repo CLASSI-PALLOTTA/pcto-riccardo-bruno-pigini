@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Intestazione delle pagine interne
+   ========================================================================== */
+
+.page-hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6.5rem));
+  padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Pagina 404: occupa lo spazio fino al footer */
+.not-found {
+  min-height: calc(100svh - 12rem);
+  display: flex;
+  align-items: center;
+}
+
+.not-found > .container {
+  width: 100%;
+}
+
+.page-hero__title {
+  margin-block: 1.25rem 1.25rem;
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
+  max-width: 16ch;
+}
+
+/* Testo lungo: paragrafi ben spaziati e leggibili */
+.prose {
+  max-width: 62ch;
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.prose p + p {
+  margin-top: 1.25em;
+}

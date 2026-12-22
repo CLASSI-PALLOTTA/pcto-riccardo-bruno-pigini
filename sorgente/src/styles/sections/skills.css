@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Pagina "Competenze" — schede per categoria (senza livelli o percentuali)
+   ========================================================================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+}
+
+.skill-card {
+  height: 100%;
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(37 99 235 / 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.skill-card__title {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.025em;
+}
+
+.skill-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.skill-list li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Dove la competenza è stata messa in pratica (es. un progetto o il PCTO) */
+.skill-list__note {
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgb(37 99 235 / 0.2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--color-accent-hover);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+}

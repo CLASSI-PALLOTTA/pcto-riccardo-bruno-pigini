@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Anteprima social - Riccardo Bruno Pigini</title>
+<!-- Immagine mostrata quando il sito viene condiviso (social, WhatsApp, Telegram…).
+     Dopo una modifica: npm run img:og → public/og-image.png (1200×630) -->
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative;
+  font-family: 'Inter', sans-serif; color: #0f1115;
+  background:
+    radial-gradient(45% 60% at 80% 45%, rgb(37 99 235 / 0.16), transparent 70%),
+    radial-gradient(35% 45% at 5% 100%, rgb(37 99 235 / 0.08), transparent 70%),
+    #f8f9fb;
+}
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(#e3e6eb 1px, transparent 1px), linear-gradient(90deg, #e3e6eb 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 65% 45%, #000 20%, transparent 75%);
+  opacity: 0.7;
+}
+.content { position: absolute; left: 80px; top: 78px; width: 640px; }
+.brand { display: flex; align-items: center; gap: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px; }
+.mark { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px; background: #0f1115; color: #fff; font-size: 15px; font-weight: 700; }
+.mark::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #2563eb; border: 3px solid #f8f9fb; }
+.badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 64px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgb(37 99 235 / 0.2); background: #eaf0ff; color: #1d4ed8; font-weight: 600; font-size: 20px; }
+.badge::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+h1 { margin-top: 26px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; }
+h1 span { color: #2563eb; }
+p { margin-top: 26px; font-size: 26px; line-height: 1.45; color: #4b5060; max-width: 30ch; }
+.cube { position: absolute; right: 110px; top: 150px; width: 330px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="content">
+    <div class="brand"><span class="mark">RBP</span>Riccardo Bruno Pigini</div>
+    <div class="badge">Portfolio scolastico</div>
+    <h1>Riccardo<br /><span>Bruno Pigini</span></h1>
+    <p>Studente di Informatica: percorso, competenze, progetti e curriculum.</p>
+  </div>
+
+  <!-- Cubo isometrico (richiama il cubo 3D della Home) -->
+  <svg class="cube" viewBox="0 0 200 220" aria-hidden="true">
+    <defs>
+      <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93b4ff"/><stop offset="1" stop-color="#5b8cff"/></linearGradient>
+      <linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+      <linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+      <radialGradient id="shadow"><stop offset="0" stop-color="#1d4ed8" stop-opacity="0.28"/><stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="100" cy="205" rx="80" ry="12" fill="url(#shadow)"/>
+    <ellipse cx="100" cy="112" rx="96" ry="30" fill="none" stroke="#2563eb" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <polygon points="100,20 175,62 100,104 25,62" fill="url(#top)"/>
+    <polygon points="25,62 100,104 100,190 25,148" fill="url(#left)"/>
+    <polygon points="175,62 100,104 100,190 175,148" fill="url(#right)"/>
+    <polyline points="25,62 100,104 175,62" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="100" y1="104" x2="100" y2="190" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5"/>
+    <circle cx="178" cy="30" r="12" fill="#2563eb"/>
+    <circle cx="178" cy="30" r="12" fill="none" stroke="#2563eb" stroke-opacity="0.25" stroke-width="10"/>
+  </svg>
+</body>
+</html>

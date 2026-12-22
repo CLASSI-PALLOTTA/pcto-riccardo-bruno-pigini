@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Curriculum Vitae - Riccardo Bruno Pigini</title>
+<!--
+  Sorgente del CV in PDF (public/documenti/curriculum/CV_Riccardo_Bruno_Pigini.pdf).
+  Dopo una modifica: npm run pdf:cv
+  Ricordarsi di aggiornare anche la versione web in curriculum/index.html.
+-->
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+2020-20FF; }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2'); }
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --text: #0f1115; --muted: #4b5060; --subtle: #80858f; --border: #e3e6eb;
+  --accent: #2563eb; --accent-dark: #1d4ed8; --accent-soft: #eaf0ff; --side: #f0f2f5;
+}
+html, body { background: #fff; }
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 9.6pt; line-height: 1.5; color: var(--text);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.page { display: grid; grid-template-columns: 66mm 1fr; width: 210mm; height: 297mm; overflow: hidden; }
+h1, h2, h3 { font-family: 'Space Grotesk', 'Segoe UI', Arial, sans-serif; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* Colonna laterale */
+.side { background: var(--side); border-right: 1px solid var(--border); padding: 16mm 8mm 12mm 10mm; }
+.mark { display: inline-grid; place-items: center; width: 13mm; height: 13mm; border-radius: 3.5mm; background: var(--text); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 8.5pt; position: relative; }
+.mark::after { content: ''; position: absolute; right: -1mm; bottom: -1mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--accent); border: 0.7mm solid var(--side); }
+.side h1 { margin-top: 7mm; font-size: 21pt; font-weight: 600; }
+.side .role { margin-top: 2.5mm; color: var(--accent-dark); font-weight: 600; font-size: 9.6pt; line-height: 1.35; }
+.side-block { margin-top: 8mm; }
+.side-block h2 { font-family: 'Inter', sans-serif; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 2.2mm; }
+.side-block ul { list-style: none; }
+.side-block li { padding: 0.9mm 0; color: var(--text); }
+.side-block li span { display: block; color: var(--muted); font-size: 8.6pt; }
+.side-block li .status { display: inline-flex; align-items: center; gap: 1.6mm; margin-top: 1.2mm; padding: 0.8mm 2.6mm 0.8mm 2.2mm; border: 0.25mm solid var(--border); border-radius: 10mm; background: #fff; color: var(--muted); font-size: 8pt; font-weight: 600; }
+.side-block li .status::before { content: ''; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0.7mm var(--accent-soft); }
+
+/* Colonna principale */
+.main { padding: 14mm 13mm 12mm 11mm; }
+.section + .section { margin-top: 5mm; }
+.entry strong { color: var(--text); font-weight: 600; }
+.section > h2 { display: flex; align-items: center; gap: 2.5mm; font-size: 12.5pt; font-weight: 600; padding-bottom: 2mm; margin-bottom: 3.5mm; border-bottom: 0.3mm solid var(--border); }
+.section > h2::before { content: ''; width: 5mm; height: 0.5mm; background: var(--accent); }
+.profile { color: var(--muted); font-size: 9.8pt; line-height: 1.6; }
+.entry + .entry { margin-top: 2.8mm; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.entry h3 { font-size: 10.6pt; font-weight: 600; }
+.entry .when { flex: none; font-size: 8.4pt; color: var(--subtle); font-weight: 500; }
+.entry .where { margin-top: 0.6mm; color: var(--accent-dark); font-weight: 600; font-size: 8.8pt; }
+.entry p, .entry li { color: var(--muted); }
+.entry p { margin-top: 1.2mm; }
+.entry ul { margin-top: 1.2mm; padding-left: 4mm; }
+.entry li + li { margin-top: 0.4mm; }
+.entry li::marker { color: var(--accent); }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; }
+.skills h3 { font-family: 'Inter', sans-serif; font-size: 8.8pt; font-weight: 600; color: var(--text); letter-spacing: 0; }
+.skills p { color: var(--muted); font-size: 9pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <div class="mark">RBP</div>
+    <h1>Riccardo Bruno Pigini</h1>
+    <p class="role">Studente di Informatica<br />ITIS Marconi Pieralisi</p>
+
+    <div class="side-block">
+      <h2>Contatti</h2>
+      <ul><li>Email per candidature<br /><span class="status">In aggiornamento</span></li></ul>
+    </div>
+
+    <div class="side-block">
+      <h2>Competenze trasversali</h2>
+      <ul>
+        <li>Lavoro di squadra e disciplina</li>
+        <li>Risoluzione dei problemi</li>
+        <li>Puntualità e affidabilità</li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <h2>Lingue</h2>
+      <ul>
+        <li>Italiano<span>Madrelingua</span></li>
+        <li>Inglese<span>Livello scolastico</span></li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <h2>Patenti</h2>
+      <ul>
+        <li>Patente AM<span>Ciclomotore</span></li>
+        <li>Patente B<span>In preparazione</span></li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <h2>Sport</h2>
+      <ul>
+        <li>Palestra<span>Dal 2025, allenamento regolare</span></li>
+        <li>Pugilato<span>Praticato in passato</span></li>
+      </ul>
+    </div>
+
+    <div class="side-block">
+      <h2>Interessi</h2>
+      <ul><li>Tecnologia, aviazione, simulatori di volo</li></ul>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="section">
+      <h2>Profilo</h2>
+      <p class="profile">
+        Studente dell'indirizzo Informatica, motivato e disciplinato. Mi interessano la programmazione,
+        le reti e i sistemi informatici, e mi piace imparare mettendo in pratica quello che studio.
+        Sono abituato a lavorare in gruppo, rispettando la suddivisione dei compiti e le scadenze.
+        Per il futuro sono aperto a diversi percorsi in ambito tecnico; tra questi mi interessa anche
+        l'Aeronautica Militare, legata alla mia passione per l'aviazione.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Istruzione e formazione</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>Classe quinta – Indirizzo Informatica</h3><span class="when">2026 – oggi</span></div>
+        <p class="where">ITIS Marconi Pieralisi, Jesi</p>
+        <p>Diploma tecnico in Informatica previsto nel 2027. Tra le materie: programmazione, sistemi e reti informatiche, basi di dati e inglese.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Esami di accesso alla quinta – Informatica</h3><span class="when">Estate 2026</span></div>
+        <p class="where">Scuola privata</p>
+        <p>Superamento degli esami per il recupero degli anni scolastici e l'accesso diretto alla classe quinta.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Percorso a indirizzo meccanico</h3><span class="when">2025 – 2026</span></div>
+        <p class="where">Scuola privata</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Indirizzo Informatica</h3><span class="when">2021 – 2025</span></div>
+        <p class="where">ITIS Marconi Pieralisi, Jesi</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>Diploma di scuola secondaria di primo grado</h3><span class="when">2018 – 2021</span></div>
+        <p class="where">Istituto Comprensivo "Carlo Urbani"</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Esperienze formative</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>PCTO – Ufficio Tecnico della scuola</h3><span class="when">2026 · 1 settimana</span></div>
+        <p class="where">ITIS Marconi Pieralisi, Jesi · Laboratorio di informatica</p>
+        <p>Preparazione dei computer del laboratorio: collegamento delle postazioni, riorganizzazione dell'aula e installazione di Windows da chiavetta USB.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Progetti</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>Progetti scolastici di programmazione</h3></div>
+        <p class="where">Indirizzo Informatica · lavori di gruppo</p>
+        <p>Sviluppo di progetti software in gruppo, con suddivisione dei compiti e rispetto delle scadenze.
+          Tra questi <strong>JumpMania</strong> (classe terza, a.s. 2023/24): gioco in C# con Windows Forms, con menu, tre livelli,
+          sistema di vite e ostacoli.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Competenze tecniche</h2>
+      <div class="skills">
+        <div><h3>Programmazione</h3><p>C#, Java</p></div>
+        <div><h3>Sviluppo web</h3><p>HTML, CSS</p></div>
+        <div><h3>Database</h3><p>SQL, progettazione di database e query, UniServer Z</p></div>
+        <div><h3>Reti e sistemi</h3><p>Cisco Packet Tracer, indirizzamento IP, installazione di Windows</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

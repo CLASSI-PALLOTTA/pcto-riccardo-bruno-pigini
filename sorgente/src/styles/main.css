@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Punto di ingresso degli stili — l'ordine conta
+   ========================================================================== */
+
+/* Font self-hosted (nessuna richiesta a servizi esterni) */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+
+@import './components/header.css';
+@import './components/buttons.css';
+@import './components/cards.css';
+@import './components/scene.css';
+@import './components/media.css';
+@import './components/lightbox.css';
+@import './components/footer.css';
+
+@import './sections/hero.css';
+@import './sections/page.css';
+@import './sections/about.css';
+@import './sections/path.css';
+@import './sections/skills.css';
+@import './sections/projects.css';
+@import './sections/cv.css';
+
+/* Modalità chiara/scura: pulsante e ritocchi (dopo gli altri stili, così prevale) */
+@import './components/theme.css';
+
+@import './animations.css';

@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Card (con effetto tilt 3D al passaggio del mouse), banda, segnaposto
+   ========================================================================== */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  height: 100%;
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transform-style: preserve-3d;
+  /* --rx / --ry vengono aggiornate da tilt.js */
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateY(var(--lift, 0px));
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+/* Riflesso luminoso che segue il puntatore */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgb(37 99 235 / 0.09),
+    transparent 45%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.card--link:hover,
+.card--link:focus-visible {
+  --lift: -6px;
+  border-color: rgb(37 99 235 / 0.35);
+  box-shadow: var(--shadow-lg);
+}
+
+.card--link:hover::before,
+.card--link:focus-visible::before {
+  opacity: 1;
+}
+
+.card--link:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+.card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: clamp(0.5rem, 0.2rem + 1.5vw, 2rem);
+}
+
+.card__index {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+}
+
+/* Icona "in rilievo": si stacca dalla card in 3D all'hover */
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  border: 1px solid rgb(37 99 235 / 0.15);
+  background: linear-gradient(160deg, #fff, var(--color-accent-soft));
+  color: var(--color-accent);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 10px 20px -10px rgb(37 99 235 / 0.5);
+  transform: translateZ(0);
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    background var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card--link:hover .card__icon,
+.card--link:focus-visible .card__icon {
+  transform: translateZ(24px);
+  background: linear-gradient(160deg, #3b82f6, var(--color-accent-hover));
+  color: #fff;
+}
+
+.card__title {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.025em;
+}
+
+.card__text {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  transition: color var(--dur) var(--ease-out);
+}
+
+.card__more svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.card--link:hover .card__more {
+  color: var(--color-accent);
+}
+
+.card--link:hover .card__more svg {
+  transform: translateX(4px);
+}
+
+/* --- Banda finale -------------------------------------------------------- */
+
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2rem, 1.4rem + 3vw, 4rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 120% at 100% 50%, rgb(37 99 235 / 0.12), transparent 70%),
+    linear-gradient(135deg, var(--color-surface), var(--color-accent-soft));
+  overflow: hidden;
+}
+
+.band__title {
+  margin-block: 1rem 0.75rem;
+  font-size: var(--fs-h2);
+  max-width: 18ch;
+}
+
+.band__text {
+  color: var(--color-text-muted);
+  max-width: 46ch;
+}
+
+@media (max-width: 760px) {
+  .band {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+/* --- Blocco segnaposto (pagine in costruzione) --------------------------- */
+
+.placeholder {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(2rem, 1.5rem + 3vw, 4rem);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 12px, rgb(15 17 21 / 0.02) 12px 24px),
+    var(--color-surface);
+  color: var(--color-text-muted);
+}

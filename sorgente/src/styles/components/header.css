@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Header e navigazione
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--header-h);
+}
+
+/* Lo sfondo sfocato sta in uno pseudo-elemento: così il menu mobile
+   (position: fixed) resta posizionato rispetto alla finestra. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(248 249 251 / 0.8);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.site-header.is-open::before {
+  opacity: 1;
+  background: var(--color-bg);
+}
+
+.site-header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+/* --- Logo / nome --------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-text);
+  color: var(--color-inverse-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.brand__mark::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+/* --- Menu desktop -------------------------------------------------------- */
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.nav__link:hover {
+  color: var(--color-text);
+  background: rgb(15 17 21 / 0.05);
+}
+
+.nav__link[aria-current='page'] {
+  color: var(--color-text);
+}
+
+.nav__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  translate: -50% 0;
+}
+
+/* Schermi medi: voci un po' più compatte, così le sei voci stanno accanto al nome */
+@media (max-width: 1100px) {
+  .nav__link {
+    padding-inline: 0.7rem;
+  }
+}
+
+/* --- Pulsante menu (mobile) --------------------------------------------- */
+
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .nav-toggle__bar {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .is-open .nav-toggle__bar:nth-child(2) {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .is-open .nav-toggle__bar:nth-child(3) {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    height: calc(100dvh - var(--header-h));
+    padding: 1.5rem var(--gutter) 2rem;
+    background: var(--color-bg);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur) var(--ease-out),
+      visibility 0s linear var(--dur);
+  }
+
+  .is-open .nav {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav__list li {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity var(--dur) var(--ease-out),
+      translate var(--dur-slow) var(--ease-out);
+  }
+
+  .is-open .nav__list li {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(var(--i) * 45ms + 60ms);
+  }
+
+  .nav__link {
+    display: flex;
+    padding: 0.85rem 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.2rem + 3vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  .nav__link:hover {
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  .nav__link[aria-current='page'] {
+    color: var(--color-accent);
+  }
+
+  .nav__link[aria-current='page']::after {
+    display: none;
+  }
+}

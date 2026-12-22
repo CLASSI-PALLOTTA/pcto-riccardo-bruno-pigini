@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Hero della home
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(100svh, 980px);
+  padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem));
+  padding-bottom: clamp(4rem, 3rem + 4vw, 6rem);
+  isolation: isolate;
+  overflow: clip;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 4rem);
+}
+
+.hero__title {
+  margin-block: 1.5rem 1.5rem;
+  font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.25rem);
+  line-height: 1;
+}
+
+.hero__lead {
+  max-width: 52ch;
+}
+
+.hero__lead p + p {
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+/* Indicatore di scorrimento */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  translate: -50% 0;
+  padding: 0.5rem;
+  color: var(--color-text-subtle);
+  transition: color var(--dur) var(--ease-out);
+}
+
+.scroll-cue:hover {
+  color: var(--color-accent);
+}
+
+.scroll-cue__mouse {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 38px;
+  border: 1.5px solid currentColor;
+  border-radius: 14px;
+}
+
+.scroll-cue__mouse::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: scroll-cue 1.8s var(--ease-in-out) infinite;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}

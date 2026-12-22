@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Elementi 3D in puro CSS (leggeri: nessuna libreria, nessuna immagine)
+   ========================================================================== */
+
+/* --- Cubo riutilizzabile --------------------------------------------------
+   Dimensione controllata da --size sul contenitore (.scene__item). */
+
+.scene__item {
+  --size: 120px;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+}
+
+.cube {
+  --half: calc(var(--size) / 2);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: cube-spin var(--spin, 26s) linear infinite;
+}
+
+.cube__face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(37 99 235 / 0.2);
+  border-radius: calc(var(--size) * 0.07);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.97), rgb(226 234 255 / 0.85));
+  box-shadow: inset 0 0 calc(var(--size) * 0.22) rgb(37 99 235 / 0.1);
+}
+
+/* fronte */
+.cube__face:nth-child(1) {
+  transform: translateZ(var(--half));
+}
+/* retro */
+.cube__face:nth-child(2) {
+  transform: rotateY(180deg) translateZ(var(--half));
+  background: linear-gradient(145deg, #dbe6ff, #b8ccfb);
+}
+/* destra — faccia blu piena */
+.cube__face:nth-child(3) {
+  transform: rotateY(90deg) translateZ(var(--half));
+  border-color: transparent;
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+}
+/* sinistra */
+.cube__face:nth-child(4) {
+  transform: rotateY(-90deg) translateZ(var(--half));
+  background: linear-gradient(145deg, #e3ebff, #c3d4fc);
+}
+/* sopra */
+.cube__face:nth-child(5) {
+  transform: rotateX(90deg) translateZ(var(--half));
+  background: linear-gradient(145deg, #ffffff, #eef3ff);
+}
+/* sotto */
+.cube__face:nth-child(6) {
+  transform: rotateX(-90deg) translateZ(var(--half));
+  background: linear-gradient(145deg, #c7d6fb, #93b4ff);
+}
+
+/* --- Scena della hero ---------------------------------------------------- */
+
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  perspective: 1400px;
+  container-type: inline-size;
+}
+
+/* --px / --py: inclinazione legata al puntatore (parallax.js) */
+.scene__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--py, 0deg)) rotateY(var(--px, 0deg));
+}
+
+.scene__inner > .scene__item {
+  position: absolute;
+}
+
+.scene__item--main {
+  --size: 40cqi;
+  top: calc(50% - 20cqi);
+  left: calc(50% - 20cqi);
+  animation: float 8s var(--ease-in-out) infinite;
+}
+
+.scene__item--orb {
+  --size: 19cqi;
+  --z: 90px;
+  top: 9%;
+  right: 9%;
+  animation: float 7s var(--ease-in-out) -1s infinite;
+}
+
+.orb {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #c9d9ff 18%,
+    #6d9bff 45%,
+    #2563eb 72%,
+    #1e3a8a 100%
+  );
+  box-shadow:
+    inset -6px -10px 24px rgb(15 23 42 / 0.25),
+    0 24px 40px -16px rgb(37 99 235 / 0.55);
+}
+
+/* Anelli orbitali */
+.scene__ring {
+  position: absolute;
+  inset: 12%;
+  border: 1.5px solid rgb(37 99 235 / 0.28);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: ring-spin 30s linear infinite;
+}
+
+.scene__ring::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px rgb(37 99 235 / 0.15);
+}
+
+/* Ombra a terra */
+.scene__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  width: 52cqi;
+  height: 9cqi;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 23 42 / 0.16), transparent);
+  animation: shadow-breathe 8s var(--ease-in-out) infinite;
+}

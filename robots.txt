@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://classi-pallotta.github.io/pcto-riccardo-bruno-pigini/sitemap.xml

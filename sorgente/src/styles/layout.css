@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Layout: contenitori, sezioni, griglie
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--flush-top {
+  padding-top: 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.section-head__title {
+  margin-top: 1rem;
+  font-size: var(--fs-h2);
+  max-width: 14ch;
+}
+
+.section-head__text {
+  max-width: 40ch;
+  color: var(--color-text-muted);
+}
+
+.list-reset {
+  list-style: none;
+  padding: 0;
+}
+
+/* Sfondo decorativo: alone blu + griglia sfumata */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 50% at 78% 38%, rgb(37 99 235 / 0.1), transparent 70%),
+    radial-gradient(40% 40% at 8% 92%, rgb(37 99 235 / 0.06), transparent 70%);
+}
+
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 65% at 60% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 60% 40%, #000 20%, transparent 75%);
+  opacity: 0.6;
+}
+
+/* Griglia "bento" per le card della home */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+}
+
+@media (max-width: 640px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+}

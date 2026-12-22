@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Copertina PCTO</title>
+<!-- Copertina della sezione PCTO (pagina Percorso). Riassume le attività descritte nella presentazione.
+     Dopo una modifica: npm run img:pcto → public/images/pcto/copertina.png (1280×720)
+     In basso a sinistra resta uno spazio libero per l'etichetta "Sfoglia le 15 slide" del sito. -->
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body {
+  position: relative; font-family: 'Inter', sans-serif; color: #0f1115;
+  background:
+    radial-gradient(45% 65% at 78% 45%, rgb(37 99 235 / 0.15), transparent 70%),
+    #f8f9fb;
+}
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(#e3e6eb 1px, transparent 1px), linear-gradient(90deg, #e3e6eb 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 70% at 70% 45%, #000 25%, transparent 78%);
+  opacity: 0.75;
+}
+.content { position: absolute; left: 72px; top: 46px; width: 600px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid rgb(37 99 235 / 0.2); background: #eaf0ff; color: #1d4ed8; font-weight: 600; font-size: 22px; }
+.badge::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+h1 { margin-top: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 62px; line-height: 1.04; letter-spacing: -0.03em; }
+h1 span { color: #2563eb; }
+.sub { margin-top: 14px; font-size: 24px; color: #4b5060; }
+ol { list-style: none; margin-top: 26px; display: grid; gap: 10px; }
+li { display: flex; align-items: center; gap: 16px; font-size: 25px; font-weight: 500; }
+li b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff; border: 1px solid #e3e6eb; box-shadow: 0 4px 12px rgb(15 17 21 / 0.06); color: #2563eb; font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
+.art { position: absolute; right: 40px; top: 70px; width: 560px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="content">
+    <div class="badge">PCTO · 1 settimana</div>
+    <h1>Preparazione di un <span>laboratorio di informatica</span></h1>
+    <p class="sub">Con l'Ufficio Tecnico della scuola</p>
+    <ol>
+      <li><b>1</b>Collegamento delle postazioni</li>
+      <li><b>2</b>Riorganizzazione dell'aula</li>
+      <li><b>3</b>Installazione del sistema da USB</li>
+    </ol>
+  </div>
+
+  <!-- Illustrazione: monitor con installazione in corso, PC con chiavetta USB, tastiera e mouse -->
+  <svg class="art" viewBox="0 0 560 560" aria-hidden="true" font-family="Inter, sans-serif">
+    <defs>
+      <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+      <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93b4ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+      <radialGradient id="shadow"><stop offset="0" stop-color="#1d4ed8" stop-opacity="0.22"/><stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="280" cy="500" rx="250" ry="26" fill="url(#shadow)"/>
+
+    <!-- PC (case) con chiavetta USB -->
+    <rect x="410" y="150" width="110" height="300" rx="14" fill="#ffffff" stroke="#cdd2da" stroke-width="3"/>
+    <rect x="430" y="176" width="70" height="8" rx="4" fill="#e3e6eb"/>
+    <rect x="430" y="194" width="70" height="8" rx="4" fill="#e3e6eb"/>
+    <circle cx="465" cy="410" r="12" fill="none" stroke="#2563eb" stroke-width="4"/>
+    <path d="M465 400v8" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <rect x="440" y="250" width="50" height="12" rx="3" fill="#0f1115"/>
+    <!-- chiavetta -->
+    <rect x="452" y="214" width="26" height="40" rx="5" fill="#2563eb"/>
+    <rect x="458" y="248" width="14" height="10" fill="#93b4ff"/>
+    <circle cx="465" cy="226" r="3" fill="#ffffff"/>
+
+    <!-- cavo dal monitor al PC -->
+    <path d="M330 370 C 370 380, 380 330, 410 330" fill="none" stroke="#cdd2da" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- monitor -->
+    <rect x="20" y="90" width="380" height="250" rx="18" fill="#0f1115"/>
+    <rect x="36" y="106" width="348" height="208" rx="8" fill="url(#screen)"/>
+    <rect x="185" y="340" width="50" height="50" fill="#cdd2da"/>
+    <rect x="135" y="388" width="150" height="14" rx="7" fill="#cdd2da"/>
+    <!-- schermata di installazione -->
+    <rect x="66" y="140" width="56" height="56" rx="12" fill="rgb(255 255 255 / 0.15)"/>
+    <path d="M94 154v22M84 168l10 10 10-10M80 186h28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="138" y="164" fill="#ffffff" font-size="20" font-weight="600">Installazione</text>
+    <text x="138" y="190" fill="#c7d7ff" font-size="16">del sistema operativo…</text>
+    <rect x="66" y="232" width="288" height="16" rx="8" fill="rgb(255 255 255 / 0.18)"/>
+    <rect x="66" y="232" width="190" height="16" rx="8" fill="url(#bar)"/>
+    <text x="66" y="280" fill="#c7d7ff" font-size="16">circa 40 minuti per PC</text>
+    <text x="354" y="280" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">66%</text>
+
+    <!-- tastiera e mouse -->
+    <rect x="40" y="430" width="300" height="46" rx="10" fill="#ffffff" stroke="#cdd2da" stroke-width="3"/>
+    <g fill="#e3e6eb">
+      <rect x="56" y="442" width="22" height="9" rx="2"/><rect x="84" y="442" width="22" height="9" rx="2"/><rect x="112" y="442" width="22" height="9" rx="2"/><rect x="140" y="442" width="22" height="9" rx="2"/><rect x="168" y="442" width="22" height="9" rx="2"/><rect x="196" y="442" width="22" height="9" rx="2"/><rect x="224" y="442" width="22" height="9" rx="2"/><rect x="252" y="442" width="22" height="9" rx="2"/><rect x="280" y="442" width="44" height="9" rx="2"/>
+      <rect x="56" y="457" width="40" height="9" rx="2"/><rect x="102" y="457" width="160" height="9" rx="2"/><rect x="268" y="457" width="56" height="9" rx="2"/>
+    </g>
+    <rect x="356" y="428" width="34" height="52" rx="17" fill="#ffffff" stroke="#cdd2da" stroke-width="3"/>
+    <path d="M373 430v14" stroke="#cdd2da" stroke-width="3"/>
+
+    <!-- segno di spunta: PC pronto -->
+    <circle cx="392" cy="96" r="30" fill="#2563eb"/>
+    <circle cx="392" cy="96" r="30" fill="none" stroke="#2563eb" stroke-opacity="0.2" stroke-width="14"/>
+    <path d="M379 97l9 9 17-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules
+dist
+pubblicazione
+.DS_Store
+
+# Copie dei materiali originali (contengono dati personali da non pubblicare)
+strumenti/originali/

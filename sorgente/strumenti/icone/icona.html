@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Icona del sito</title>
+<!-- Icona per smartphone (schermata Home di iPhone e Android): lo stesso cubo della favicon
+     su uno sfondo pieno. Il disegno sta nella "zona sicura" centrale, perché i telefoni
+     arrotondano o ritagliano i bordi. Dopo una modifica: npm run img:icone -->
+<style>
+  * { margin: 0; padding: 0; }
+  /* --s = lato dell'icona in pixel (impostato da ?s=… nell'indirizzo, default 512) */
+  html, body { overflow: hidden; }
+  body {
+    width: var(--s); height: var(--s);
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eaf0ff 75%);
+  }
+  svg { width: calc(var(--s) * 0.58); height: calc(var(--s) * 0.58); filter: drop-shadow(0 calc(var(--s) * 0.03) calc(var(--s) * 0.04) rgb(29 78 216 / 0.25)); }
+</style>
+<script>document.documentElement.style.setProperty('--s', (new URLSearchParams(location.search).get('s') || 512) + 'px');</script>
+</head>
+<body>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13z" fill="#2563eb"/><path d="M16 3 28 9.5 16 16 4 9.5z" fill="#93b4ff"/><path d="M16 16v13l12-6.5v-13z" fill="#1d4ed8"/></svg>
+</body>
+</html>

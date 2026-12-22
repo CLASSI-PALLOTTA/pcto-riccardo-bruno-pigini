@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Design token: colori, tipografia, spaziature, raggi, ombre, movimento.
+   Modificando questi valori cambia l'aspetto di tutto il sito.
+   ========================================================================== */
+
+:root {
+  /* Colori — tema chiaro, bianco leggermente grigio */
+  --color-bg: #f8f9fb;
+  --color-bg-alt: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-text: #0f1115;
+  --color-text-muted: #4b5060;
+  --color-text-subtle: #676d7a; /* contrasto ≥ 4.5:1 su tutti gli sfondi chiari (WCAG AA) */
+  --color-border: #e3e6eb;
+  --color-border-strong: #cdd2da;
+
+  /* Accento blu */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-soft: #eaf0ff;
+  --color-accent-light: #93b4ff;
+
+  /* Testo sopra l'accento (pulsanti) e sopra il colore del testo (logo, etichette scure) */
+  --color-on-accent: #fff;
+  --color-inverse-text: #fff;
+
+  color-scheme: light;
+
+  /* Font */
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Scala tipografica fluida */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --fs-h1: clamp(2.75rem, 1.5rem + 5.4vw, 6.25rem);
+
+  /* Spaziature e layout */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --section-space: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --header-h: 72px;
+
+  /* Raggi */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Ombre */
+  --shadow-sm: 0 1px 2px rgb(15 17 21 / 0.04), 0 2px 8px rgb(15 17 21 / 0.04);
+  --shadow-md: 0 4px 12px rgb(15 17 21 / 0.06), 0 12px 32px -8px rgb(15 17 21 / 0.08);
+  --shadow-lg: 0 10px 24px -6px rgb(15 17 21 / 0.08), 0 30px 60px -20px rgb(37 99 235 / 0.25);
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 800ms;
+}
+
+/* --------------------------------------------------------------------------
+   Modalità scura (attivata dal pulsante nell'header: <html data-theme="dark">).
+   Stessa palette blu, contrasti verificati ≥ 4.5:1 (WCAG AA).
+   Le poche regole specifiche sono in components/theme.css.
+   -------------------------------------------------------------------------- */
+:root[data-theme='dark'] {
+  --color-bg: #0c0e13;
+  --color-bg-alt: #12151c;
+  --color-surface: #161a22;
+  --color-text: #e9ecf2;
+  --color-text-muted: #a9b0bd;
+  --color-text-subtle: #8b93a3;
+  --color-border: #252b37;
+  --color-border-strong: #353d4c;
+
+  --color-accent: #6e9cff;
+  --color-accent-hover: #93b4ff;
+  --color-accent-soft: #18233d;
+  --color-accent-light: #93b4ff;
+
+  --color-on-accent: #0b1020;
+  --color-inverse-text: #0c0e13;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.25);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.35), 0 12px 32px -8px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 10px 24px -6px rgb(0 0 0 / 0.45), 0 30px 60px -20px rgb(37 99 235 / 0.3);
+
+  color-scheme: dark;
+}

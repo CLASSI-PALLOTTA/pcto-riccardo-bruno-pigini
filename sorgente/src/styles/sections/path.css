@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Pagina "Il mio percorso scolastico" — linea del tempo
+   ========================================================================== */
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+  max-width: 860px;
+}
+
+/* Linea verticale */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 11px;
+  width: 2px;
+  background: linear-gradient(var(--color-border-strong), var(--color-accent));
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: clamp(2.75rem, 2rem + 2vw, 3.5rem);
+}
+
+.timeline__marker {
+  position: absolute;
+  top: 1.75rem;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.timeline__item--current .timeline__marker {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 6px rgb(37 99 235 / 0.14);
+}
+
+.timeline__card {
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.timeline__card:hover {
+  border-color: rgb(37 99 235 / 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.timeline__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.timeline__title {
+  margin-block: 0.6rem 0.9rem;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.025em;
+}
+
+.timeline__card p:not(.timeline__label) {
+  color: var(--color-text-muted);
+}
+
+.timeline__card p + p {
+  margin-top: 0.9rem;
+}
+
+/* --- Esperienze formative: PCTO ----------------------------------------- */
+
+.pcto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  padding: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.pcto__cover {
+  display: block;
+  background: #fff;
+  transition:
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.pcto__cover:hover,
+.pcto__cover:focus-visible {
+  border-color: rgb(37 99 235 / 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.pcto__badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-inverse-text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.pcto__badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Su smartphone l'etichetta è più piccola per non coprire il testo della copertina */
+@media (max-width: 560px) {
+  .pcto__badge {
+    left: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}
+
+.pcto__cover img {
+  transition: scale var(--dur-slow) var(--ease-out);
+}
+
+.pcto__cover:hover img {
+  scale: 1.02;
+}
+
+.pcto__note {
+  margin-top: 1rem;
+  font-size: var(--fs-xs);
+  color: var(--color-text-subtle);
+}
+
+.pcto__body {
+  padding: clamp(0.5rem, 0.2rem + 1.5vw, 1.5rem);
+}
+
+.pcto__text {
+  margin-top: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.pcto__text + .pcto__text {
+  margin-top: 0.75rem;
+}
+
+.pcto__body .doc-actions {
+  margin-top: 1.75rem;
+}
+
+.pcto__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+  margin-top: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+}
+
+@media (max-width: 1000px) {
+  .pcto__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .pcto {
+    grid-template-columns: 1fr;
+  }
+}
